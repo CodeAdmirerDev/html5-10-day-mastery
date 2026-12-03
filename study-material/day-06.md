@@ -1,77 +1,56 @@
-# Day 6: Forms, Input Types & Native HTML5 Validation
+# Day 6: Collecting User Input — Forms, `<label>`, `<datalist>` & Native Validation
 
-**Level:** Intermediate  
-**Estimated Time:** 60–90 mins  
-**Prerequisites:** Day 5 completed
+**Level:** Intermediate · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 5](./day-05.md)
 
 ---
 
-## 1. Concept Guide (From Scratch)
+## 1. Why Accessible Forms & Native Validation Save Hours
 
-### Accessible Form Structure
-Every `<input>` must have a matching `<label>` linked via `for="id"` (so clicking the label focuses the input, and screen readers announce it!). Group related controls (like radio buttons) inside `<fieldset>` + `<legend>`.
+Forms are how users sign up, search, and submit orders. Yet beginners often make two mistakes:
+1. **Replacing `<label>` with `placeholder`:** As soon as the user types 1 letter, `placeholder` disappears—and screen readers often skip it! Always pair every `<input>` with **`<label for="id">`** (clicking the label even focuses the input!).
+2. **Writing 50 lines of JavaScript for basic email/regex checks:** HTML5 validates `type="email"`, `required`, `minlength`, `min`/`max`, and `pattern="EMP-\d{4}"` natively before submit! *(Remember: always validate on the server too for security.)*
 
+### `<select>` vs. `<datalist>`
+- **`<select>`:** Strict dropdown—user *must* pick one of your options.
+- **`<datalist>`:** Smart autocomplete suggestions attached to an `<input>`—user can pick a suggestion **or** type a custom value!
+
+### Syntax Example
 ```html
-<form action="/submit" method="post">
+<form>
   <fieldset>
-    <legend>Developer Registration</legend>
-
-    <label for="email">Work Email:</label>
+    <legend>Profile</legend>
+    <label for="email">Work Email</label>
     <input id="email" name="email" type="email" required autocomplete="email" />
 
-    <label for="role">Track:</label>
-    <input id="role" name="role" list="tracks" required />
-    <datalist id="tracks">
-      <option value="Frontend Engineer" />
-      <option value="Full-Stack Developer" />
-      <option value="Solution Architect" />
-    </datalist>
-
-    <label for="code">Employee ID (EMP-1234):</label>
-    <input id="code" name="code" type="text" pattern="EMP-\d{4}" title="Format: EMP-1234" required />
-
-    <button type="submit">Register</button>
+    <label for="empId">Employee ID</label>
+    <input id="empId" name="empId" type="text" pattern="EMP-\d{4}" title="Format: EMP-1234" required />
   </fieldset>
 </form>
 ```
 
-### Modern HTML5 Input Types & Validation Attributes
-- **Types:** `email`, `url`, `tel`, `number`, `date`, `range`, `color`, `search`, `file` (with `accept=".pdf,.png"`).
-- **Validation Attributes (Zero JS!):** `required`, `minlength` / `maxlength`, `min` / `max`, `step`, `pattern="regex"`.
-- **Important:** Client-side HTML5 validation improves UX, **never** security—always validate on the server too!
+---
+
+## 2. Interactive Check: Predict the Result!
+
+**Puzzle 1:** You add `<input id="city" type="text" required />` inside a `<form>`, but forget `name="city"`. What happens when the form submits to a server?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
+
+The browser **omits that input completely** from the submitted form payload! `id` is for `<label>` and CSS/JS, while **`name`** is the key sent in form submissions.
+
+</details>
 
 ---
 
-## 2. Common Beginner Mistakes to Avoid
+## 3. Next Step: Hands-On Lab
 
-1. **Using `placeholder` instead of `<label>`:** Placeholders disappear as soon as the user starts typing and fail accessibility audits. Always use `<label>`.
-2. **Omitting the `name` attribute on inputs:** Without `name`, the browser will not include that field in the submitted form payload!
-
----
-
-## 3. Hands-On Practice
-
-> **Runnable Lab File:** Open [labs/day-06/index.html](../labs/day-06/index.html) in your browser to inspect and test the working solution.
-
-
-1. Create `day06.html` with a `<form>` inside `<fieldset>` + `<legend>`.
-2. Include `type="email"`, `type="date"`, `type="range"` (`min="1" max="10"`), a `<datalist>` autocomplete input, and a `pattern="EMP-\d{4}"` text field.
-3. Try submitting empty or invalid values in the browser to see native HTML5 validation bubbles in action.
+Test `pattern="EMP-\d{4}"`, `<datalist>`, and native validation tooltips in:  
+→ **[Lab 6: HTML5 Forms & Validation](../labs/day-06/README.md)** ([Open `index.html`](../labs/day-06/index.html))
 
 ---
 
-## 4. Quick Self-Check
+## 4. Interview Q&A
 
-1. **Why is `<label for="email">` better than using only `placeholder="Email"`?**  
-   *Answer:* Labels stay visible while typing, expand the clickable hit area, and are announced reliably by screen readers.
-2. **Does HTML5 `required` / `pattern` validation replace server-side validation?**  
-   *Answer:* No—users can bypass browser validation via DevTools or `curl`.
-
----
-
-## 5. Interview Q&A
-
-**Q:** *What is the difference between `<select>` and `<datalist>` in HTML5?*
-
-> **Model Answer:**  
-> "`<select>` restricts the user to choosing strictly from a predefined dropdown list. `<datalist>` attaches autocomplete suggestions to an `<input>`, allowing the user to either pick a suggestion or type a custom value."
+**Q:** *What is the difference between `<select>` and `<datalist>` in HTML5?*  
+> **Model Answer:** "`<select>` restricts the user to choosing strictly from predefined options, whereas `<datalist>` provides autocomplete suggestions on a standard `<input>` while still allowing custom free-text entry."

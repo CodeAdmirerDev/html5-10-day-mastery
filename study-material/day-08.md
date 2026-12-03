@@ -1,79 +1,51 @@
-# Day 8: Graphics — Inline `<svg>` vs. HTML5 `<canvas>`
+# Day 8: Drawing in the Browser — Inline `<svg>` vs. HTML5 `<canvas>`
 
-**Level:** Advanced  
-**Estimated Time:** 60–90 mins  
-**Prerequisites:** Day 7 completed
+**Level:** Advanced · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 7](./day-07.md)
 
 ---
 
-## 1. Concept Guide (From Scratch)
+## 1. Vector Shapes vs. Pixel Painting (Plain-English Intuition)
 
-HTML5 gives you two completely different ways to draw graphics in the browser:
+HTML5 gives you two completely different drawing engines:
+1. **Inline `<svg>` (Scalable Vector Graphics) — "Math-Based DOM Shapes":**  
+   Think of `<svg>` like **blueprint instructions** (*"Draw a circle of radius 50 at center 60,60"*). Every `<circle>` or `<path>` is a real DOM node—so it stays **razor-sharp at 500% zoom**, can be styled with CSS, and supports `:hover` / `click`!
+2. **`<canvas>` — "A Digital Etch-A-Sketch / Paint Canvas":**  
+   Think of `<canvas>` like a **grid of pixels**. JavaScript paints shapes onto it (`ctx.fillRect(...)`), and once painted, the browser forgets they were separate shapes—no DOM nodes! That makes `<canvas>` blazingly fast for **60fps games, image filters, or 50,000-point scatter plots**.
 
-| Feature | `<svg>` (Scalable Vector Graphics) | `<canvas>` (2D / WebGL Bitmap) |
-|---|---|---|
-| **How It Works** | Vector XML nodes inside the **DOM** | Pixel-based drawing surface controlled by **JavaScript** |
-| **Scaling** | Infinitely sharp at any zoom/Retina screen | Pixelates if scaled up without DPR adjustment |
-| **Interactivity** | Each `<circle>` / `<path>` can have CSS `:hover` and JS `click` listeners | No DOM nodes—you must track `(x, y)` hit-testing in JS |
-| **Best Used For** | Icons, logos, simple charts, diagrams | Games, real-time particle/video effects, >10,000-point data plots |
-
-### Inline `<svg>` Example
+### Syntax Example
 ```html
+<!-- Vector SVG -->
 <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Progress Ring">
-  <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10" />
-  <circle cx="60" cy="60" r="50" fill="none" stroke="#0284c7" stroke-width="10"
-          stroke-dasharray="314" stroke-dashoffset="78" />
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#0284c7" stroke-width="10" />
 </svg>
-```
 
-### `<canvas>` 2D Context Example
-```html
-<canvas id="board" width="300" height="150" aria-label="Simple 2D Canvas">
-  Your browser does not support HTML5 Canvas.
-</canvas>
-<script>
-  const ctx = document.getElementById("board").getContext("2d");
-  ctx.fillStyle = "#0284c7";
-  ctx.fillRect(20, 20, 120, 60);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "16px sans-serif";
-  ctx.fillText("HTML5 Canvas", 30, 55);
-</script>
+<!-- Pixel Canvas -->
+<canvas id="board" width="300" height="150" aria-label="2D Canvas"></canvas>
 ```
 
 ---
 
-## 2. Common Beginner Mistakes to Avoid
+## 2. Interactive Check: Predict the Result!
 
-1. **Using `<canvas>` for UI icons or logos:** Use `<svg>` so icons stay crisp on 4K/Retina screens and can be styled with CSS `currentColor`.
-2. **Resizing `<canvas>` with CSS `width`/`height` instead of HTML attributes:** Resizing `<canvas>` via CSS stretches pixels like a blurry JPEG; set `width` and `height` attributes directly.
+**Puzzle 1:** You need crisp company logos and 20 interactive map icons that change color on CSS `:hover`. Should you use `<svg>` or `<canvas>`?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
 
----
+**`<svg>`!** Icons and logos need infinite vector sharpness and individual DOM elements for CSS `:hover` and accessibility.
 
-## 3. Hands-On Practice
-
-> **Runnable Lab File:** Open [labs/day-08/index.html](../labs/day-08/index.html) in your browser to inspect and test the working solution.
-
-
-1. Create `day08.html` containing:
-   - An inline `<svg>` badge/progress ring (`viewBox="0 0 120 120"`, `role="img"`, `aria-label`).
-   - A `<canvas width="400" height="200">` drawing a rectangle, a circle (`ctx.arc`), and text using JavaScript.
-2. Zoom the browser to `200%` (`Ctrl + +`) and compare the crispness of `<svg>` vs. `<canvas>`!
+</details>
 
 ---
 
-## 4. Quick Self-Check
+## 3. Next Step: Hands-On Lab
 
-1. **Which graphics element puts shapes directly into the DOM so CSS `:hover` works on individual shapes?**  
-   *Answer:* `<svg>`.
-2. **When should you choose `<canvas>` over `<svg>`?**  
-   *Answer:* High-frame-rate games, pixel manipulation, or rendering tens of thousands of data points where thousands of SVG DOM nodes would slow down the browser.
+Zoom to 300% and compare `<svg>` sharpness vs. `<canvas>` pixels in:  
+→ **[Lab 8: Inline `<svg>` vs. `<canvas>`](../labs/day-08/README.md)** ([Open `index.html`](../labs/day-08/index.html))
 
 ---
 
-## 5. Interview Q&A
+## 4. Interview Q&A
 
-**Q:** *Compare SVG and HTML5 Canvas—how do you decide which one to use in a production dashboard?*
-
-> **Model Answer:**  
-> "SVG is retained-mode vector graphics in the DOM: it scales infinitely, supports CSS styling, and makes accessibility and per-element click/hover handlers easy—ideal for icons, org charts, and standard business charts. Canvas is immediate-mode pixel rendering via JS: better for 60fps games, image filters, or massive scatter plots (>10k points) where DOM overhead would cause jank."
+**Q:** *Compare SVG and HTML5 Canvas—how do you decide which one to use?*  
+> **Model Answer:** "SVG is retained-mode vector graphics in the DOM: infinitely scalable, CSS-styleable, and accessible—best for icons, logos, and standard charts. Canvas is immediate-mode pixel rendering via JS: best for 60fps games, video/image manipulation, or massive datasets (>10k points) where thousands of SVG DOM nodes would slow down the browser."

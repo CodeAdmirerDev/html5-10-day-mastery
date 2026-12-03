@@ -1,62 +1,49 @@
-# Day 7: Web Accessibility (WCAG, Keyboard Nav, Landmarks & ARIA)
+# Day 7: Building for Everyone — Web Accessibility (WCAG, Keyboard & ARIA)
 
-**Level:** Intermediate  
-**Estimated Time:** 60–90 mins  
-**Prerequisites:** Day 6 completed
+**Level:** Intermediate · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 6](./day-06.md)
 
 ---
 
-## 1. Concept Guide (From Scratch)
+## 1. What is Web Accessibility (a11y) & Why Does It Matter?
 
-### What is Web Accessibility (a11y)?
-Accessibility ensures people using **keyboards only**, **screen readers (NVDA/VoiceOver)**, or **high-contrast modes** can use your site equally. It follows **WCAG POUR** principles:
-- **P**erceivable (`alt` text, captions, contrast)
-- **O**perable (100% keyboard navigable via `Tab`, `Enter`, `Space`, `Esc`)
-- **U**nderstandable (clear labels, error messages)
+Accessibility ensures people navigating with **only a keyboard (`Tab`, `Enter`, `Esc`)** or a **screen reader (NVDA, VoiceOver)** can use your app just as easily as mouse users. It follows the 4 **WCAG POUR** principles:
+- **P**erceivable (`alt` text, contrast, captions)
+- **O**perable (100% keyboard reachable, visible focus ring)
+- **U**nderstandable (clear `<label>`s and error messages)
 - **R**obust (valid semantic HTML + ARIA)
 
 ### The First Rule of ARIA
-> **No ARIA is better than bad ARIA.** Always use native HTML elements (`<button>`, `<a href>`, `<nav>`) before reaching for `role="button"` + `tabindex="0"`.
+> **No ARIA is better than bad ARIA.**  
+If a native HTML `<button>` already exists, use `<button>`—never build `<div onclick="...">Save</div>` and try to patch it with `role="button"`!
 
-### Essential ARIA Attributes When Native HTML Isn't Enough
-- `aria-label="Close modal"`: Gives an icon-only `<button>✕</button>` an accessible name.
-- `aria-expanded="false"`: Tells screen readers whether a custom dropdown/accordion is open or closed.
-- `aria-live="polite"`: Announces dynamic status updates (like `"Saved!"` or `"3 results found"`) without moving keyboard focus.
-- `tabindex="0"` vs. `tabindex="-1"`: `0` puts an element in natural Tab order; `-1` allows programmatic `.focus()` via JS; **avoid positive `tabindex="1"`+**.
-
----
-
-## 2. Common Beginner Mistakes to Avoid
-
-1. **Using `<div onclick="...">Submit</div>` instead of `<button type="button">`:** A `<div>` is not focusable via `Tab` and ignores `Enter`/`Space` keys.
-2. **Hiding focus outlines (`outline: none`) without a replacement:** Keyboard users lose track of where they are on the page! Use `:focus-visible` in CSS instead.
+### 3 Essential ARIA Attributes When Native HTML Isn't Enough
+1. **`aria-label="Save progress"`:** Gives an icon-only button (`<button>💾</button>`) a spoken name.
+2. **`aria-expanded="false"`:** Tells screen readers whether a custom accordion/menu is open or closed.
+3. **`aria-live="polite"`:** Announces dynamic status updates (`"Saved!"`) to screen readers without stealing keyboard focus.
 
 ---
 
-## 3. Hands-On Practice
+## 2. Interactive Check: Predict the Result!
 
-> **Runnable Lab File:** Open [labs/day-07/index.html](../labs/day-07/index.html) in your browser to inspect and test the working solution.
+**Puzzle 1:** A developer puts `outline: none;` on `button:focus` because they dislike the blue focus ring. Who gets hurt?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
 
+**Every keyboard-only user!** Without a visible focus indicator, pressing `Tab` leaves them completely blind to where they are on the page. Always use **`:focus-visible`** in CSS so keyboard users see a crisp focus ring while mouse clicks stay clean.
 
-1. Create `day07.html` with a **"Skip to main content"** link (`<a href="#main" class="skip-link">Skip to main content</a>`) at the top of `<body>`.
-2. Add a `<header>`, `<nav aria-label="Primary">`, `<main id="main">`, and `<footer>`.
-3. Add an icon-only button `<button type="button" aria-label="Save note">💾</button>` and a `<div role="status" aria-live="polite" id="status"></div>` that updates text when clicked.
-4. **Keyboard Audit:** Put your mouse aside and navigate the entire page using only `Tab`, `Shift+Tab`, and `Enter`/`Space`.
-
----
-
-## 4. Quick Self-Check
-
-1. **Why should you use `<button>` instead of `<div onclick="...">`?**  
-   *Answer:* `<button>` gives built-in keyboard focus (`Tab`), `Enter`/`Space` activation, and screen reader button semantics for free.
-2. **What does `aria-live="polite"` do?**  
-   *Answer:* Instructs screen readers to announce dynamic text updates when the user is idle, without interrupting current speech.
+</details>
 
 ---
 
-## 5. Interview Q&A
+## 3. Next Step: Hands-On Lab
 
-**Q:** *What is the "First Rule of ARIA" and why does it matter?*
+Put your mouse aside and test `Tab` navigation, skip links, and `aria-live` in:  
+→ **[Lab 7: Keyboard Nav & ARIA Live Regions](../labs/day-07/README.md)** ([Open `index.html`](../labs/day-07/index.html))
 
-> **Model Answer:**  
-> "The First Rule of ARIA is: if you can use a native semantic HTML element (`<button>`, `<nav>`, `<input>`) with the built-in behavior you need, do so instead of repurposing a `<div>` with ARIA roles. Native elements provide keyboard handling and accessibility tree semantics automatically, whereas custom ARIA requires manual keyboard event wiring."
+---
+
+## 4. Interview Q&A
+
+**Q:** *What is the "First Rule of ARIA" and why does it matter?*  
+> **Model Answer:** "Use native semantic HTML elements (`<button>`, `<nav>`, `<input>`) whenever possible instead of repurposing `<div>`s with ARIA roles. Native elements provide keyboard support and accessibility tree semantics automatically, whereas custom ARIA requires manual keyboard event wiring."

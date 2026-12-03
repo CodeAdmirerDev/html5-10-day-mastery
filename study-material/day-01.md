@@ -1,15 +1,26 @@
-# Day 1: HTML5 Skeleton, `<head>` Metadata, Headings & Paragraphs
+# Day 1: What is HTML5 & How Browsers Read a Web Page
 
-**Level:** Basic  
-**Estimated Time:** 60–90 mins
+**Level:** Basic · **Estimated Reading & Practice:** 60–90 mins
 
 ---
 
-## 1. Concept Guide (From Scratch)
+## 1. What is HTML5? (Before Any Tags)
 
-**HTML5 (HyperText Markup Language 5)** is the structural backbone of every web page. HTML tells the browser *what* content is (a heading, a paragraph, a button), while CSS handles *visual style* and JavaScript handles *behavior*.
+Imagine you are building a house:
+- **HTML5 (HyperText Markup Language)** is the **blueprint and structure** (walls, doors, rooms, headings, paragraphs).
+- **CSS3** is the **paint and interior design**.
+- **JavaScript** is the **electricity and smart switches**.
 
-### The Anatomy of a Valid HTML5 Document
+When you open a `.html` file, your browser reads the **HTML tags** (like `<h1>` for main title or `<p>` for paragraph) and turns them into a live **Document Object Model (DOM)** tree on screen.
+
+### Why Every HTML5 File Needs the `<head>` Skeleton
+Before any visible content appears in `<body>`, the `<head>` gives the browser invisible instructions:
+- `<!DOCTYPE html>`: Tells the browser *"Use modern HTML5 Standards Mode, not 1990s Quirks Mode!"*
+- `<html lang="en">`: Tells screen readers and Google what language the page is in.
+- `<meta charset="UTF-8" />`: Prevents broken `` symbols when displaying accents or emojis.
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`: Stops mobile phones from zooming out to a tiny desktop view.
+
+### Syntax Example
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -26,46 +37,28 @@
 </html>
 ```
 
-- `<!DOCTYPE html>`: Tells the browser to render in **Standards Mode** (not legacy Quirks Mode).
-- `<html lang="en">`: Declares the document language for screen readers and search engines.
-- `<meta charset="UTF-8" />`: Supports all international characters and emojis cleanly.
-- `<meta name="viewport" ...>`: Makes the page scale properly on mobile screens.
-- `<h1>` to `<h6>`: Six heading levels defining document hierarchy (**never** pick `<h3>` just for smaller text—use CSS for size!).
+---
+
+## 2. Interactive Check: Predict the Result!
+
+**Puzzle 1:** A beginner skips `<h2>` and jumps from `<h1>` straight to `<h4>` because they want smaller text. Why is that a mistake?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
+
+Headings (`<h1>`–`<h6>`) define **document outline hierarchy** for screen readers and SEO—not visual size! Screen reader users jump between `<h1> → <h2> → <h3>` like a table of contents. Always use CSS `font-size` to change text size.
+
+</details>
 
 ---
 
-## 2. Common Beginner Mistakes to Avoid
+## 3. Next Step: Hands-On Lab
 
-1. **Omitting `<!DOCTYPE html>`:** Causes browsers to fall back to Quirks Mode, breaking layouts.
-2. **Using multiple `<h1>` tags randomly or skipping levels (`<h1>` → `<h4>`):** Keep one primary `<h1>` per page and nest `<h2>`, `<h3>` in logical order.
-3. **Using `<br><br>` for spacing:** `<br>` is for line breaks (like addresses or poems), not paragraph margins.
-
----
-
-## 3. Hands-On Practice
-
-> **Runnable Lab File:** Open [labs/day-01/index.html](../labs/day-01/index.html) in your browser to inspect and test the working solution.
-
-
-1. Create a folder `html5-practice` and a file `day01.html`.
-2. Type out the full HTML5 skeleton above (in VS Code, you can also type `!` + `Tab` to see Emmet generate it!).
-3. Add an `<h1>` (your name), two `<h2>` sections (*About Me*, *My Goals*), and `<p>` paragraphs under each, plus an HTML comment `<!-- Personal profile section -->`.
-4. Open `day01.html` in Chrome/Edge, right-click → **Inspect**, and inspect the live DOM tree.
+Open and inspect a valid HTML5 skeleton in DevTools:  
+→ **[Lab 1: Valid HTML5 Skeleton](../labs/day-01/README.md)** ([Open `index.html`](../labs/day-01/index.html))
 
 ---
 
-## 4. Quick Self-Check
+## 4. Interview Q&A
 
-1. **What happens if you omit `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`?**  
-   *Answer:* Mobile browsers zoom out and render the page as a tiny desktop viewport.
-2. **Why is `lang="en"` on `<html>` important?**  
-   *Answer:* Screen readers use it to select the correct pronunciation engine, and search engines use it for language targeting.
-
----
-
-## 5. Interview Q&A
-
-**Q:** *What is the purpose of `<!DOCTYPE html>` in HTML5, and why is it shorter than older HTML4 doctypes?*
-
-> **Model Answer:**  
-> "`<!DOCTYPE html>` is an instruction (not an HTML tag) that tells the browser to render the page in Standards Mode rather than Quirks Mode. HTML5 is not SGML-based, so it no longer needs a DTD URL—making the doctype a single, simple declaration."
+**Q:** *What is the purpose of `<!DOCTYPE html>` in HTML5, and why is it shorter than older HTML4 doctypes?*  
+> **Model Answer:** "`<!DOCTYPE html>` instructs the browser to render in Standards Mode rather than Quirks Mode. Because HTML5 is not SGML-based, it no longer requires a DTD URL, making the declaration short and simple."

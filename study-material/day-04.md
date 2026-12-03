@@ -1,84 +1,58 @@
-# Day 4: Structured Data Tables (`thead`, `tbody`, `scope`, `caption`)
+# Day 4: Structured Data Tables (`caption`, `thead`, `tbody`, `scope`)
 
-**Level:** Basic  
-**Estimated Time:** 60–90 mins  
-**Prerequisites:** Day 3 completed
+**Level:** Basic · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 3](./day-03.md)
 
 ---
 
-## 1. Concept Guide (From Scratch)
+## 1. Tables Are for Data (Not Page Layouts!)
 
-### Tables Are for Tabular Data Only (Never Page Layout!)
-In the 2000s, developers used `<table>` to build page layouts. Today, CSS Flexbox and Grid handle layouts—`<table>` is strictly for **structured rows and columns** (schedules, pricing, metrics).
+If you have a pricing comparison, schedule, or financial report, use **`<table>`**. (Never use `<table>` to lay out a website's sidebar/header—that's CSS Grid's job!)
 
-### Accessible HTML5 Table Anatomy
+### How Screen Readers Read a Table (`scope` & `caption`)
+When a sighted person looks at cell `B3`, their eyes glance up to the column header and left to the row header. A screen reader user relies on **two HTML attributes** to get that same context:
+- **`<caption>`:** The table's accessible title (placed right inside `<table>`).
+- **`<th scope="col">` / `<th scope="row">`:** Tells assistive tech *"This header labels the column below"* or *"This header labels the row to the right"*.
+- **`<thead>`, `<tbody>`, `<tfoot>`:** Cleanly separate headers, body rows, and summary totals (`colspan`).
+
+### Syntax Example
 ```html
 <table>
-  <caption>10-Day HTML5 Study Schedule</caption>
+  <caption>HTML5 Plan Comparison</caption>
   <thead>
-    <tr>
-      <th scope="col">Day</th>
-      <th scope="col">Topic</th>
-      <th scope="col">Level</th>
-    </tr>
+    <tr><th scope="col">Feature</th><th scope="col">Pro</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <th scope="row">Day 1</th>
-      <td>HTML5 Skeleton &amp; Metadata</td>
-      <td>Basic</td>
-    </tr>
-    <tr>
-      <th scope="row">Day 4</th>
-      <td>Accessible Tables</td>
-      <td>Basic</td>
-    </tr>
+    <tr><th scope="row">ARIA</th><td>Included</td></tr>
   </tbody>
   <tfoot>
-    <tr>
-      <td colspan="3">Total Core Modules: 10 Days</td>
-    </tr>
+    <tr><td colspan="2">Includes hands-on labs</td></tr>
   </tfoot>
 </table>
 ```
-- **`<caption>`:** Acts as the table's accessible title.
-- **`<thead>`, `<tbody>`, `<tfoot>`:** Separate headers, data rows, and summary footers cleanly.
-- **`scope="col"` / `scope="row"`:** Explicitly tells screen readers whether a `<th>` labels a column or a row!
-- **`colspan` / `rowspan`:** Merge cells horizontally or vertically.
 
 ---
 
-## 2. Common Beginner Mistakes to Avoid
+## 2. Interactive Check: Predict the Result!
 
-1. **Using `<td><strong>Header</strong></td>` instead of `<th>`:** Screen readers won't announce column headers as you navigate cells!
-2. **Omitting `<caption>` and `scope`:** Makes complex tables nearly unusable for visually impaired users.
+**Puzzle 1:** A developer styles the top row using `<td style="font-weight:bold">Price</td>` instead of `<th scope="col">Price</th>`. What breaks?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
 
----
+Visually it looks bold, **but** screen readers treat it as a normal data cell—so users navigating down the column never hear *"Price"* announced! Always use `<th>` with `scope`.
 
-## 3. Hands-On Practice
-
-> **Runnable Lab File:** Open [labs/day-04/index.html](../labs/day-04/index.html) in your browser to inspect and test the working solution.
-
-
-1. Create `day04.html` containing a **Course Pricing & Feature Comparison** table.
-2. Include `<caption>`, `<thead>`, `<tbody>`, and `<tfoot>`.
-3. Use `<th scope="col">` for column headers and `<th scope="row">` for feature names.
-4. Use `colspan="2"` in a summary row inside `<tfoot>` (and test `rowspan="2"` on one grouped category cell).
+</details>
 
 ---
 
-## 4. Quick Self-Check
+## 3. Next Step: Hands-On Lab
 
-1. **What does `scope="col"` do on a `<th>` element?**  
-   *Answer:* Tells assistive technology that the header applies to all cells below it in that column.
-2. **Which tag provides an accessible title for an HTML table?**  
-   *Answer:* `<caption>` (placed immediately inside `<table>`).
+Inspect table Accessibility roles in DevTools in:  
+→ **[Lab 4: Accessible Data Tables](../labs/day-04/README.md)** ([Open `index.html`](../labs/day-04/index.html))
 
 ---
 
-## 5. Interview Q&A
+## 4. Interview Q&A
 
-**Q:** *What makes an HTML data table accessible to screen reader users?*
-
-> **Model Answer:**  
-> "Using a descriptive `<caption>`, semantic `<thead>`/`<tbody>` sections, proper `<th>` elements (never styled `<td>`s) with `scope="col"` or `scope="row"` attributes, and avoiding overly nested `colspan`/`rowspan` structures where simpler tables work."
+**Q:** *What makes an HTML data table accessible to screen reader users?*  
+> **Model Answer:** "Including a descriptive `<caption>`, semantic `<thead>`/`<tbody>`/`<tfoot>` sections, real `<th>` elements (not styled `<td>`s) with `scope='col'` or `scope='row'`, and avoiding overly complex nested cell spans."
