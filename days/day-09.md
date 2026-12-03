@@ -30,6 +30,9 @@ Modern HTML5 isn't just static tags—browsers expose built-in APIs that elimina
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-09/index.html](../labs/day-09/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day09.html` for a **Persistent Task List** using `<template>` + `localStorage` + `data-*`:
    ```html
    <input id="taskInput" placeholder="New task..." />

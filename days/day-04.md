@@ -57,6 +57,9 @@ In the 2000s, developers used `<table>` to build page layouts. Today, CSS Flexbo
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-04/index.html](../labs/day-04/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day04.html` containing a **Course Pricing & Feature Comparison** table.
 2. Include `<caption>`, `<thead>`, `<tbody>`, and `<tfoot>`.
 3. Use `<th scope="col">` for column headers and `<th scope="row">` for feature names.

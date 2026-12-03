@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 9 Lab — localStorage, &lt;template&gt; &amp; data-* Attributes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 520px; }
+    .row { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    input { flex: 1; padding: 0.5rem; }
+    li { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 0.4rem; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <h1>Persistent Study Tasks</h1>
+  <div class="row">
+    <input id="taskInput" type="text" placeholder="Add an HTML5 task..." aria-label="New task" />
+    <button id="addBtn" type="button">Add</button>
+  </div>
+  <ul id="taskList"></ul>
+
+  <template id="taskTpl">
+    <li data-status="open">
+      <span class="txt"></span>
+      <button type="button" class="delBtn" aria-label="Remove task">✕</button>
+    </li>
+  </template>
+
+  <script>
+    const KEY = "html5_day9_tasks";
+    const list = document.getElementById("taskList");
+    const tpl = document.getElementById("taskTpl");
+    const input = document.getElementById("taskInput");
+    let tasks = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+    function render() {
+      list.innerHTML = "";
+      tasks.forEach((t, idx) => {
+        const clone = tpl.content.cloneNode(true);
+        clone.querySelector(".txt").textContent = t; // XSS-safe
+        clone.querySelector(".delBtn").addEventListener("click", () => {
+          tasks.splice(idx, 1);
+          localStorage.setItem(KEY, JSON.stringify(tasks));
+          render();
+        });
+        list.appendChild(clone);
+      });
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const val = input.value.trim();
+      if (!val) return;
+      tasks.push(val);
+      localStorage.setItem(KEY, JSON.stringify(tasks));
+      input.value = "";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -43,6 +43,9 @@
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-02/index.html](../labs/day-02/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day02.html` with a top navigation `<ul>` linking to 3 internal sections (`#skills`, `#roadmap`, `#resources`) via `id` attributes.
 2. Under `#skills`, use a `<dl>` (`<dt>` Skill, `<dd>` Experience) and highlight one key skill with `<strong>` and `<em>`.
 3. Under `#roadmap`, use an `<ol>` for your 3-step learning plan.

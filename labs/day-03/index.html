@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 3 Lab — Media &amp; Sandboxed Embeds</title>
+</head>
+<body>
+  <h1>HTML5 Media &amp; Responsive Images</h1>
+
+  <figure>
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://picsum.photos/400/250" />
+      <img
+        src="https://picsum.photos/800/450"
+        alt="Sample landscape photography demonstrating responsive HTML5 images"
+        width="800"
+        height="450"
+        loading="lazy"
+      />
+    </picture>
+    <figcaption>Responsive &lt;picture&gt; with explicit width/height to prevent layout shift.</figcaption>
+  </figure>
+
+  <h2>Audio &amp; Video Controls</h2>
+  <p>Replace the sample source URLs with local <code>.mp4</code> or <code>.mp3</code> files to test playback:</p>
+  <video controls width="480" preload="metadata">
+    <source src="sample.mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+
+  <h2>Sandboxed Iframe</h2>
+  <iframe
+    src="https://example.com"
+    title="Example Sandboxed External Page"
+    width="600"
+    height="250"
+    sandbox="allow-scripts"
+    loading="lazy"
+  ></iframe>
+</body>
+</html>

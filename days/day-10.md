@@ -28,7 +28,9 @@
 
 ---
 
-## 2. Day 10 Capstone Project: Build a Complete HTML5 Developer Hub
+## 2. Day 10 Capstone Project:
+> **Runnable Lab File:** Open [labs/day-10/index.html](../labs/day-10/index.html) in your browser to inspect and test the working solution.
+ Build a Complete HTML5 Developer Hub
 
 Create `capstone.html` combining everything from Days 1–10:
 1. **Valid Head (Days 1 & 10):** `<!DOCTYPE html>`, `lang`, `charset`, `viewport`, `description`, Open Graph tags, and `<script defer>`.

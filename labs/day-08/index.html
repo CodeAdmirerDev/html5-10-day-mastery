@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 8 Lab — Inline SVG vs. HTML5 Canvas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; display: grid; gap: 1.5rem; max-width: 640px; }
+    .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Graphics: SVG vs. Canvas</h1>
+
+  <div class="box">
+    <h2>1. Inline SVG (Vector — Infinitely Sharp)</h2>
+    <svg width="140" height="140" viewBox="0 0 120 120" role="img" aria-label="75 percent completion ring">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10" />
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#0284c7" stroke-width="10"
+              stroke-dasharray="314" stroke-dashoffset="78" transform="rotate(-90 60 60)" />
+      <text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">75%</text>
+    </svg>
+  </div>
+
+  <div class="box">
+    <h2>2. HTML5 Canvas (2D Pixel Surface)</h2>
+    <canvas id="board" width="420" height="160" style="border:1px solid #94a3b8" aria-label="2D Canvas Drawing">
+      Your browser does not support HTML5 Canvas.
+    </canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById("board").getContext("2d");
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(16, 16, 180, 70);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "16px system-ui";
+    ctx.fillText("HTML5 Canvas 2D", 32, 56);
+
+    ctx.beginPath();
+    ctx.arc(310, 80, 45, 0, Math.PI * 2);
+    ctx.fillStyle = "#22c55e";
+    ctx.fill();
+  </script>
+</body>
+</html>

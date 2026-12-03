@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 6 Lab — HTML5 Forms &amp; Native Validation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 520px; }
+    fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.25rem; display: grid; gap: 0.75rem; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    input, button { padding: 0.5rem; font-size: 1rem; }
+    input:invalid:focus { outline: 2px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>Developer Registration Form</h1>
+  <form onsubmit="event.preventDefault(); document.getElementById('msg').textContent = 'Form passed native HTML5 validation!';">
+    <fieldset>
+      <legend>Profile &amp; Role</legend>
+
+      <label for="email">Work Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email" placeholder="alice@company.com" />
+
+      <label for="empId">Employee ID (Format: EMP-1234)</label>
+      <input id="empId" name="empId" type="text" pattern="EMP-\d{4}" title="Use EMP- followed by 4 digits" required />
+
+      <label for="track">Learning Track (Autocomplete)</label>
+      <input id="track" name="track" list="tracks" required />
+      <datalist id="tracks">
+        <option value="Frontend Engineer"></option>
+        <option value="Power Platform Architect"></option>
+        <option value="Full-Stack Developer"></option>
+      </datalist>
+
+      <label for="startDate">Target Start Date</label>
+      <input id="startDate" name="startDate" type="date" required />
+
+      <label for="confidence">HTML5 Confidence (1–10)</label>
+      <input id="confidence" name="confidence" type="range" min="1" max="10" value="7" />
+
+      <button type="submit">Submit Registration</button>
+    </fieldset>
+  </form>
+  <p id="msg" role="status" aria-live="polite"></p>
+</body>
+</html>

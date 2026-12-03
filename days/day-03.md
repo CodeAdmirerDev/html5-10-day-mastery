@@ -55,6 +55,9 @@
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-03/index.html](../labs/day-03/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day03.html` with a `<figure>` containing an `<img>` (use a local image or `https://picsum.photos/800/450`), explicit `width`/`height`, `alt`, and `<figcaption>`.
 2. Add a `<picture>` element with `<source media="(max-width: 600px)" srcset="...">` and a fallback `<img>`.
 3. Add a `<video controls preload="metadata">` block (and a `<track>` caption tag) plus a `title`-labeled `<iframe>`.

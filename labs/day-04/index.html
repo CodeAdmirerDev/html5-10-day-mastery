@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 4 Lab — Accessible Data Tables</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 720px; }
+    caption { font-weight: 700; margin-bottom: 0.75rem; text-align: left; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.8rem; text-align: left; }
+    thead th, tfoot td { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <table>
+    <caption>HTML5 Plan Comparison (Accessible Table)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        <th scope="col">Starter Track</th>
+        <th scope="col">Pro Track</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Semantic Landmarks</th>
+        <td>Included</td>
+        <td>Included</td>
+      </tr>
+      <tr>
+        <th scope="row">Forms &amp; Validation</th>
+        <td>Basic</td>
+        <td>Native + Custom ARIA</td>
+      </tr>
+      <tr>
+        <th scope="row">Browser APIs &amp; Canvas</th>
+        <td>—</td>
+        <td>Included</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">All tracks include hands-on browser labs and interview prep.</td>
+      </tr>
+    </tfoot>
+  </table>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 7 Lab — Keyboard Navigation &amp; ARIA Live Regions</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; line-height: 1.6; }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { position: static; background: #0284c7; color: #fff; padding: 0.5rem 1rem; display: inline-block; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+    .panel { border: 1px solid #cbd5e1; padding: 1rem; border-radius: 8px; margin-top: 1rem; max-width: 560px; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Accessibility (a11y) Lab</h1>
+    <nav aria-label="Primary">
+      <a href="#main">Main Section</a> ·
+      <a href="#tips">Tips</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="panel">
+      <h2>Live Status &amp; Icon Button</h2>
+      <p>Navigate with <strong>Tab</strong> and press <strong>Enter</strong> or <strong>Space</strong>:</p>
+      <button type="button" aria-label="Save study progress" onclick="document.getElementById('status').textContent = 'Progress saved at ' + new Date().toLocaleTimeString();">
+        💾 Save Progress
+      </button>
+      <p id="status" role="status" aria-live="polite" style="color: #16a34a; font-weight: 600;"></p>
+    </div>
+
+    <section id="tips" class="panel">
+      <h2>Accessible Accordion</h2>
+      <button id="accBtn" type="button" aria-expanded="false" aria-controls="accBody">
+        Toggle Keyboard Shortcuts
+      </button>
+      <div id="accBody" hidden>
+        <p><strong>Tab:</strong> Next control · <strong>Shift+Tab:</strong> Previous · <strong>Enter/Space:</strong> Activate button.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById("accBtn");
+    const body = document.getElementById("accBody");
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      body.hidden = open;
+    });
+  </script>
+</body>
+</html>

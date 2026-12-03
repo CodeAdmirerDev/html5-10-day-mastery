@@ -52,6 +52,9 @@ HTML5 gives you two completely different ways to draw graphics in the browser:
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-08/index.html](../labs/day-08/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day08.html` containing:
    - An inline `<svg>` badge/progress ring (`viewBox="0 0 120 120"`, `role="img"`, `aria-label`).
    - A `<canvas width="400" height="200">` drawing a rectangle, a circle (`ctx.arc`), and text using JavaScript.

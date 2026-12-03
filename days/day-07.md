@@ -35,6 +35,9 @@ Accessibility ensures people using **keyboards only**, **screen readers (NVDA/Vo
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-07/index.html](../labs/day-07/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day07.html` with a **"Skip to main content"** link (`<a href="#main" class="skip-link">Skip to main content</a>`) at the top of `<body>`.
 2. Add a `<header>`, `<nav aria-label="Primary">`, `<main id="main">`, and `<footer>`.
 3. Add an icon-only button `<button type="button" aria-label="Save note">💾</button>` and a `<div role="status" aria-live="polite" id="status"></div>` that updates text when clicked.

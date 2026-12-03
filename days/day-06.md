@@ -51,6 +51,9 @@ Every `<input>` must have a matching `<label>` linked via `for="id"` (so clickin
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-06/index.html](../labs/day-06/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day06.html` with a `<form>` inside `<fieldset>` + `<legend>`.
 2. Include `type="email"`, `type="date"`, `type="range"` (`min="1" max="10"`), a `<datalist>` autocomplete input, and a `pattern="EMP-\d{4}"` text field.
 3. Try submitting empty or invalid values in the browser to see native HTML5 validation bubbles in action.

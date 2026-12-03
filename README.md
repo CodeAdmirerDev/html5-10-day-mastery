@@ -26,18 +26,18 @@ Whether you are starting web development from scratch or refreshing fundamentals
 
 ## 10-Day Curriculum (Basic → Advanced)
 
-| Day | Level | Topic | Hands-On Deliverable |
+| Day | Level | Topic | Hands-On Lab File |
 |---|---|---|---|
-| [Day 1](./days/day-01.md) | Basic | HTML5 Skeleton, `<head>` Metadata, Headings & Paragraphs | Valid HTML5 starter page with proper `<meta>` tags |
-| [Day 2](./days/day-02.md) | Basic | Text Semantics, Lists (`ul`/`ol`/`dl`) & Hyperlinks | Multi-section page with internal anchor & safe external links |
-| [Day 3](./days/day-03.md) | Basic | Media & Embeds (`img`, `picture`, `audio`, `video`, `iframe`) | Responsive image gallery + sandboxed embed |
-| [Day 4](./days/day-04.md) | Basic | Structured Data Tables (`thead`, `tbody`, `scope`, `caption`) | Accessible comparison table with `scope` & `colspan` |
-| [Day 5](./days/day-05.md) | Intermediate | Semantic HTML5 (`header`, `nav`, `main`, `article`, `dialog`) | Semantic blog/portal layout + native `<dialog>` modal |
-| [Day 6](./days/day-06.md) | Intermediate | Forms, Input Types & Native HTML5 Validation | Registration form with `pattern`, `datalist`, & native validation |
-| [Day 7](./days/day-07.md) | Intermediate | Web Accessibility (WCAG, Keyboard Nav, Landmarks & ARIA) | Screen-reader & keyboard-friendly interactive page |
-| [Day 8](./days/day-08.md) | Advanced | Graphics: Inline `<svg>` vs. HTML5 `<canvas>` | Custom SVG icon + interactive 2D `<canvas>` drawing |
-| [Day 9](./days/day-09.md) | Advanced | Browser APIs (`localStorage`, Geolocation, Drag & Drop, `<template>`) | Persistent notes/task widget using `localStorage` & `<template>` |
-| [Day 10](./days/day-10.md) | Advanced | Performance (`defer`/`async`), SEO/Open Graph, Security & Capstone | Complete Semantic, Accessible, Interactive HTML5 Hub |
+| [Day 1](./days/day-01.md) | Basic | HTML5 Skeleton, `<head>` Metadata, Headings & Paragraphs | [Lab 1](./labs/day-01/index.html) |
+| [Day 2](./days/day-02.md) | Basic | Text Semantics, Lists (`ul`/`ol`/`dl`) & Hyperlinks | [Lab 2](./labs/day-02/index.html) |
+| [Day 3](./days/day-03.md) | Basic | Media & Embeds (`img`, `picture`, `audio`, `video`, `iframe`) | [Lab 3](./labs/day-03/index.html) |
+| [Day 4](./days/day-04.md) | Basic | Structured Data Tables (`thead`, `tbody`, `scope`, `caption`) | [Lab 4](./labs/day-04/index.html) |
+| [Day 5](./days/day-05.md) | Intermediate | Semantic HTML5 (`header`, `nav`, `main`, `article`, `dialog`) | [Lab 5](./labs/day-05/index.html) |
+| [Day 6](./days/day-06.md) | Intermediate | Forms, Input Types & Native HTML5 Validation | [Lab 6](./labs/day-06/index.html) |
+| [Day 7](./days/day-07.md) | Intermediate | Web Accessibility (WCAG, Keyboard Nav, Landmarks & ARIA) | [Lab 7](./labs/day-07/index.html) |
+| [Day 8](./days/day-08.md) | Advanced | Graphics: Inline `<svg>` vs. HTML5 `<canvas>` | [Lab 8](./labs/day-08/index.html) |
+| [Day 9](./days/day-09.md) | Advanced | Browser APIs (`localStorage`, Geolocation, Drag & Drop, `<template>`) | [Lab 9](./labs/day-09/index.html) |
+| [Day 10](./days/day-10.md) | Advanced | Performance (`defer`/`async`), SEO/Open Graph, Security & Capstone | [Capstone Lab 10](./labs/day-10/index.html) |
 
 ---
 

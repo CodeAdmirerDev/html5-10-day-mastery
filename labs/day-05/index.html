@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 5 Lab — Semantic Landmarks &amp; Native Dialog</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.6; }
+    header, footer { background: #0f172a; color: #f8fafc; padding: 1rem 2rem; }
+    nav a { color: #38bdf8; margin-right: 1rem; }
+    .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; padding: 2rem; max-width: 960px; margin: auto; }
+    article, aside { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; }
+    dialog { border: 1px solid #94a3b8; border-radius: 10px; padding: 1.5rem; max-width: 400px; }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Semantic HTML5 Portal</h1>
+    <nav aria-label="Main navigation">
+      <a href="#articles">Articles</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section id="articles">
+      <article>
+        <h2>Why Semantic Landmarks Matter</h2>
+        <p>Screen readers use landmarks like &lt;main&gt;, &lt;nav&gt;, and &lt;aside&gt; to jump between regions.</p>
+      </article>
+
+      <section id="faq" style="margin-top: 1rem;">
+        <h2>Interactive FAQ (Zero JavaScript)</h2>
+        <details>
+          <summary>How many &lt;main&gt; tags should a page have?</summary>
+          <p>Exactly one visible &lt;main&gt; landmark per document.</p>
+        </details>
+        <details>
+          <summary>Does &lt;details&gt; require JavaScript?</summary>
+          <p>No! Browsers toggle it open and closed natively.</p>
+        </details>
+      </section>
+    </section>
+
+    <aside>
+      <h2>Quick Action</h2>
+      <p>Test the native HTML5 &lt;dialog&gt; modal:</p>
+      <button type="button" onclick="document.getElementById('infoModal').showModal()">Open Dialog</button>
+    </aside>
+  </main>
+
+  <dialog id="infoModal">
+    <h2>Native HTML5 Dialog</h2>
+    <p>Press <strong>Esc</strong> or click Close to dismiss this accessible modal.</p>
+    <button type="button" onclick="document.getElementById('infoModal').close()">Close</button>
+  </dialog>
+
+  <footer>
+    <p>&copy; 2026 HTML5 10-Day Mastery</p>
+  </footer>
+</body>
+</html>

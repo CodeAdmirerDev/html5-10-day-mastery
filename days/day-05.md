@@ -45,6 +45,9 @@ A `<div>` has zero meaning. Semantic HTML5 tags describe the **role** of each re
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-05/index.html](../labs/day-05/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create `day05.html` using a full semantic skeleton: `<header>` (with `<nav>`), `<main>` (containing 2 `<article>` posts and an `<aside>`), and `<footer>`.
 2. Add an interactive FAQ accordion using 3 `<details>` + `<summary>` blocks (zero JavaScript!).
 3. Add a native `<dialog>` modal triggered by a `<button>` calling `.showModal()` and closed with `.close()`.

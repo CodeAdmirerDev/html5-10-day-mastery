@@ -44,6 +44,9 @@
 
 ## 3. Hands-On Practice
 
+> **Runnable Lab File:** Open [labs/day-01/index.html](../labs/day-01/index.html) in your browser to inspect and test the working solution.
+
+
 1. Create a folder `html5-practice` and a file `day01.html`.
 2. Type out the full HTML5 skeleton above (in VS Code, you can also type `!` + `Tab` to see Emmet generate it!).
 3. Add an `<h1>` (your name), two `<h2>` sections (*About Me*, *My Goals*), and `<p>` paragraphs under each, plus an HTML comment `<!-- Personal profile section -->`.
