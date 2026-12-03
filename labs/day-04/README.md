@@ -1,6 +1,6 @@
 # Lab 4: Accessible Data Tables
 
-**Lesson Guide:** [Day 4 — Structured Data Tables](../../days/day-04.md)  
+**Lesson Guide:** [Day 4 — Structured Data Tables](../../study-material/day-04.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

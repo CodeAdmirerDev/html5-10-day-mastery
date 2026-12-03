@@ -1,6 +1,6 @@
 # Lab 7: Web Accessibility (Keyboard Navigation & ARIA Live Regions)
 
-**Lesson Guide:** [Day 7 — Web Accessibility (WCAG & ARIA)](../../days/day-07.md)  
+**Lesson Guide:** [Day 7 — Web Accessibility (WCAG & ARIA)](../../study-material/day-07.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

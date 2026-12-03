@@ -1,6 +1,6 @@
 # Lab 9: Browser APIs (`localStorage`, `<template>` & `data-*`)
 
-**Lesson Guide:** [Day 9 — Browser APIs & Storage](../../days/day-09.md)  
+**Lesson Guide:** [Day 9 — Browser APIs & Storage](../../study-material/day-09.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

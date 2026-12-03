@@ -1,6 +1,6 @@
 # Lab 8: Graphics — Inline `<svg>` vs. HTML5 `<canvas>`
 
-**Lesson Guide:** [Day 8 — Graphics: SVG vs. Canvas](../../days/day-08.md)  
+**Lesson Guide:** [Day 8 — Graphics: SVG vs. Canvas](../../study-material/day-08.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

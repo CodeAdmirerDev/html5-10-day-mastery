@@ -1,6 +1,6 @@
 # Lab 10 (Capstone): Complete Semantic, Accessible, Interactive HTML5 Hub
 
-**Lesson Guide:** [Day 10 — Performance, SEO, Security & Capstone](../../days/day-10.md)  
+**Lesson Guide:** [Day 10 — Performance, SEO, Security & Capstone](../../study-material/day-10.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

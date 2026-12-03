@@ -1,6 +1,6 @@
 # Lab 1: Valid HTML5 Skeleton & Document Metadata
 
-**Lesson Guide:** [Day 1 — HTML5 Skeleton & Metadata](../../days/day-01.md)  
+**Lesson Guide:** [Day 1 — HTML5 Skeleton & Metadata](../../study-material/day-01.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

@@ -1,6 +1,6 @@
 # Lab 2: Lists, Text Semantics & Safe Hyperlinks
 
-**Lesson Guide:** [Day 2 — Text Semantics, Lists & Hyperlinks](../../days/day-02.md)  
+**Lesson Guide:** [Day 2 — Text Semantics, Lists & Hyperlinks](../../study-material/day-02.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

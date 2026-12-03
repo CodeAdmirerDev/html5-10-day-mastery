@@ -1,6 +1,6 @@
 # Lab 3: Responsive Media & Sandboxed Embeds
 
-**Lesson Guide:** [Day 3 — Media & Embeds](../../days/day-03.md)  
+**Lesson Guide:** [Day 3 — Media & Embeds](../../study-material/day-03.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

@@ -1,6 +1,6 @@
 # Lab 6: HTML5 Forms & Native Constraint Validation
 
-**Lesson Guide:** [Day 6 — Forms, Input Types & Validation](../../days/day-06.md)  
+**Lesson Guide:** [Day 6 — Forms, Input Types & Validation](../../study-material/day-06.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning

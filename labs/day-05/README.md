@@ -1,6 +1,6 @@
 # Lab 5: Semantic Landmarks & Native `<dialog>` Modal
 
-**Lesson Guide:** [Day 5 — Semantic HTML5 & Layout](../../days/day-05.md)  
+**Lesson Guide:** [Day 5 — Semantic HTML5 & Layout](../../study-material/day-05.md)  
 **Lab File:** [`index.html`](./index.html)
 
 ## What You Are Learning
